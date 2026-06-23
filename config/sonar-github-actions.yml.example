@@ -1,0 +1,44 @@
+# =============================================================================
+# .github/workflows/sonar.yml
+# Pipeline de calidad con SonarQube para GitHub Actions.
+# Requiere definir los secretos SONAR_TOKEN y SONAR_HOST_URL en el repo.
+# =============================================================================
+
+name: SonarQube Analysis
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  sonar:
+    name: Análisis de calidad
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # Necesario para análisis de ramas incrementales
+
+      # ── Ajusta este paso según tu tecnología ─────────────────────────────
+      # Python
+      - name: Ejecutar tests y generar cobertura
+        run: |
+          pip install pytest pytest-cov
+          pytest --cov=src --cov-report=xml
+      # ─────────────────────────────────────────────────────────────────────
+
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v3
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+
+      - name: Verificar Quality Gate
+        uses: SonarSource/sonarqube-quality-gate-action@v1
+        timeout-minutes: 5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
