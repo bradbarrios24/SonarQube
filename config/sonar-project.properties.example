@@ -1,0 +1,43 @@
+# =============================================================================
+# sonar-project.properties — Configuración del análisis SonarQube
+# Copia este archivo a la raíz de TU proyecto y ajusta los valores.
+# =============================================================================
+
+# ─── Identificación del proyecto ──────────────────────────────────────────────
+# Debe coincidir con el "Project key" que creaste en la web de SonarQube.
+sonar.projectKey=mi-proyecto
+sonar.projectName=Mi Proyecto
+sonar.projectVersion=1.0
+
+# ─── Código fuente ────────────────────────────────────────────────────────────
+# Carpeta(s) con el código a analizar (relativa a este archivo).
+# Ejemplos:
+#   sonar.sources=src          → solo la carpeta src/
+#   sonar.sources=.            → todo el proyecto
+#   sonar.sources=src,lib      → varias carpetas
+sonar.sources=src
+
+# ─── Exclusiones (opcional) ───────────────────────────────────────────────────
+# Patrones a ignorar. Separados por coma.
+sonar.exclusions=**/*.min.js,**/node_modules/**,**/vendor/**,**/__tests__/**
+
+# ─── Tests (opcional) ─────────────────────────────────────────────────────────
+# Si tienes tests separados del código fuente:
+# sonar.tests=tests
+# sonar.test.inclusions=**/*test*,**/*spec*
+
+# ─── Cobertura (opcional) ─────────────────────────────────────────────────────
+# Apunta al informe generado por tu herramienta de tests.
+# Python (coverage.py):
+# sonar.python.coverage.reportPaths=coverage.xml
+# JavaScript/TypeScript (Jest):
+# sonar.javascript.lcov.reportPaths=coverage/lcov.info
+# Java (JaCoCo):
+# sonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
+
+# ─── Servidor ─────────────────────────────────────────────────────────────────
+# URL del servidor SonarQube (el script analyze.sh lo sobreescribe al vuelo).
+sonar.host.url=http://localhost:9000
+
+# ─── Codificación ─────────────────────────────────────────────────────────────
+sonar.sourceEncoding=UTF-8
