@@ -1,0 +1,9 @@
+# Variables de entorno con valores reales (nunca al repo)
+.env
+
+# Directorio de caché del scanner (generado localmente)
+.scannerwork/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
